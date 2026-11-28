@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-color: #f1bd4c75;
+      --table-bg: #e6eef5;
+      --text-color: #333;
+      --header-bg: #fa6d35;
+      --row-hover: #dce7f1;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #1f2937;
+      --table-bg: #374151;
+      --text-color: #eee;
+      --header-bg: #ea8c1a79;
+      --row-hover: #2c3e50;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--table-bg);
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--header-bg);
+    }
+
+    tr:hover {
+      background-color: var(--row-hover);
+    }
+
+    button {
+      background-color: #e45757;
+      color: white;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .toggle-btn {
+      margin-bottom: 20px;
+      background: none;
+      border: 2px solid var(--text-color);
+      color: var(--text-color);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      th {
+        background: var(--header-bg);
+      }
+
+      tr {
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+      }
+
+      td {
+        padding: 8px;
+        border-bottom: none;
+      }
+
+      td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <button class="toggle-btn" onclick="toggleTheme()">Toggle Dark Mode</button>
+    <h2>PLACED ORDERS & DETAILS </h2>
+    
+   
+    <table id="userTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Email</th>
+          <th>Ordered Item</th>
+          <th>Total Price</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+
+ function displayOrders() {
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+  const orderTableBody = document.querySelector("#userTable tbody"); // Make sure 'userTable' is the correct ID
+  
+  // Clear existing table rows
+  orderTableBody.innerHTML = "";
+
+  orders.forEach(order => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${order.name}</td>
+      <td>${order.contact}</td>
+      <td>${order.email}</td>
+      <td>${order.snacks.map(s => `${s.item} (${s.quantity})`).join(", ")}</td>
+      <td>${order.totalPrice}</td>
+      <td><button onclick="deleteOrder(${orders.indexOf(order)})">Delete</button></td>
+    `;
+
+    orderTableBody.appendChild(row);
+  });
+}
+
+// Function to delete an order
+function deleteOrder(index) {
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+  orders.splice(index, 1);
+  localStorage.setItem("orders", JSON.stringify(orders));
+  
+  displayOrders();
+  alert("Order Deleted Successfully!");
+}
+
+document.addEventListener("DOMContentLoaded", displayOrders);
+
+    function addUser() {
+      const name = document.getElementById("name").value.trim();
+      const snack = document.getElementById("snack").value.trim();
+      const items = document.getElementById("items").value.trim();
+      const quantity = document.getElementById("quantity").value;
+      const totalPrice = document.getElementById("totalPrice").value;
+      const contact = document.getElementById("contact").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!name || !items || !quantity|| !totalPrice|| !contact || !email) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      const donor = { name, snack, items, quantity,totalPrice, contact, email };
+      const donors = JSON.parse(localStorage.getItem("donors")) || [];
+      donors.push(donor);
+      localStorage.setItem("donors", JSON.stringify(donors));
+
+      displayUsers();
+      alert("User Registered Successfully!");
+    }
+
+
+    function deleteUser(index) {
+      const donors = JSON.parse(localStorage.getItem("donors")) || [];
+      donors.splice(index, 1);
+      localStorage.setItem("donors", JSON.stringify(donors));
+
+      displayUsers();
+      alert("User Deleted Successfully!");
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", currentTheme === "dark" ? "light" : "dark");
+    }
+
+    displayUsers();
+  </script>
+</body>
+</html>
+

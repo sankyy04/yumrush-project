@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff7f7;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #f96120;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(236, 191, 191, 0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      color: rgb(253, 210, 210);
+      margin-bottom: 10px;
+    }
+
+    .role-header {
+      color: rgb(77, 9, 9);
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #e45757;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #c33;
+    }
+
+    .toggle {
+      margin-top: 10px;
+      color: #900;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .signup-link {
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .signup-link a {
+      color: #c33;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>YumRush food website Login</h2>
+  <div class="role-header" id="roleLabel">User Login</div>
+
+  <input type="text" id="username" placeholder="Username" required />
+  <input type="password" id="password" placeholder="Password" required />
+  <button onclick="login()">Login</button>
+
+  <div class="signup-link" id="signupText">
+    New User? <a href="signup.html">Sign up here</a>
+  </div>
+
+  <div class="toggle" onclick="toggleRole()">Switch to Admin</div>
+</div>
+
+<script>
+  let isAdmin = false;
+
+  function toggleRole() {
+    isAdmin = !isAdmin;
+    document.getElementById("roleLabel").textContent = isAdmin ? "Admin Login" : "User Login";
+    document.getElementById("signupText").style.display = isAdmin ? "none" : "block";
+    document.querySelector(".toggle").textContent = isAdmin ? "Switch to User" : "Switch to Admin";
+  }
+
+  function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (isAdmin) {
+      if (user === "admin" && pass === "admin123") {
+        window.location.href = "admin.html";
+      } else {
+        alert("Invalid Admin credentials!");
+      }
+    } else {
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const match = users.find(u => u.username === user && u.password === pass);
+
+      if (match) {
+        alert("Login successful!");
+        window.location.href = "index.html";
+      } else {
+        alert("Invalid user credentials!");
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

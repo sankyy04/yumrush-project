@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up </title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f97529;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #d8abab;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(194, 211, 7, 0.2);
+      width: 380px;
+      text-align: center;
+    }
+
+    h2 {
+      color: rgb(35, 28, 34);
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #e45757;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #c33;
+    }
+
+    p {
+      font-size: 14px;
+      margin-top: 10px;
+      color: #900;
+    }
+
+    a {
+      color: #d00;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>User Sign Up</h2>
+  <input type="text" id="name" placeholder="Full Name" required />
+  <input type="email" id="email" placeholder="Email" required />
+  <input type="text" id="username" placeholder="Username" required />
+  <input type="password" id="password" placeholder="Password" required />
+  <button onclick="signup()">Register</button>
+  <p>Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+<script>
+  function signup() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (!name || !email || !username || !password) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    // Store user in localStorage
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const exists = users.find(u => u.username === username);
+
+    if (exists) {
+      alert("Username already exists.");
+      return;
+    }
+
+    users.push({ name, email, username, password });
+    localStorage.setItem("users", JSON.stringify(users));
+    alert("Registered successfully! You can now login.");
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order FORM</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff7f7;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #fff0f0;
+      padding: 30px 35px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 100, 100, 0.2);
+      width: 400px;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    h2 {
+      color: #c33;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #e45757;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #c33;
+    }
+
+    .snack-item-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>ORDER YOUR SNACKS</h2>
+
+  <input type="text" id="name" placeholder="Full Name" required />
+  
+  <div id="snackContainer">
+    <div class="snack-item-container">
+      <input type="text" class="snack" placeholder="Snack Name" />
+      <select class="items" onchange="updatePrice()">
+        <option value="">Select item</option>
+        <option value="35">Sev - ₹35</option>
+        <option value="36">Thick Sev - ₹36</option>
+        <option value="50">Potato Stixzz - ₹50</option>
+        <option value="65">Potato Wafers - ₹65</option> 
+        <option value="31">GreenPeas Masala - ₹31</option> 
+        <option value="70">Banana chips - ₹70</option> 
+        <option value="42">Corn Mixture- ₹42</option> 
+        <option value="45">DalNut Mixture- ₹45</option> 
+        <option value="110">JackFruit Sticks - ₹110</option> 
+        <option value="30">Tukudi - ₹30</option> 
+        <option value="32">Salted Peanuts - ₹32</option> 
+        <option value="46">Special Mixture - ₹46</option> 
+        <option value="34">Khara Kadhi - ₹34</option> 
+        <option value="33">Masala Peanuts - ₹33</option>
+      </select>
+      <select class="quantity" onchange="updatePrice()">
+        <option value="">Quantity</option>
+        <option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="button" onclick="addSnack()">Add Snack</button>
+
+  <input type="text" id="totalPrice" placeholder="Total Price" readonly />
+  <input type="text" id="contact" placeholder="Contact Number" required />
+  <input type="email" id="email" placeholder="Email Address" required />
+
+  <button onclick="register()">Add to Cart</button>
+</div>
+<script>
+  function addSnack() {
+    const snackContainer = document.getElementById("snackContainer");
+    const snackItemContainer = document.createElement("div");
+    snackItemContainer.className = "snack-item-container";
+
+    const newSnack = document.createElement("input");
+    newSnack.type = "text";
+    newSnack.className = "snack";
+    newSnack.placeholder = "Snack Name";
+    const newSelect = document.createElement("select");
+    newSelect.className = "items";
+    newSelect.innerHTML = `
+       <option value="">Select item</option>
+        <option value="35">Sev - ₹35</option>
+        <option value="36">Thick Sev - ₹36</option>
+        <option value="50">Potato Stixzz - ₹50</option>
+        <option value="65">Potato Wafers - ₹65</option> 
+        <option value="31">GreenPeas Masala - ₹31</option> 
+        <option value="70">Banana chips - ₹70</option> 
+        <option value="42">Corn Mixture- ₹42</option> 
+        <option value="45">DalNut Mixture- ₹45</option> 
+        <option value="110">JackFruit Sticks - ₹110</option> 
+        <option value="30">Tukudi - ₹30</option> 
+        <option value="32">Salted Peanuts - ₹32</option> 
+        <option value="46">Special Mixture - ₹46</option> 
+        <option value="34">Khara Kadhi - ₹34</option> 
+        <option value="33">Masala Peanuts - ₹33</option>
+    `;
+    const newQuantity = document.createElement("select");
+    newQuantity.className = "quantity";
+    newQuantity.innerHTML = `
+      <option value="">Quantity</option>
+      <option value="1">1</option><option value="2">2</option>
+      <option value="3">3</option><option value="4">4</option>
+      <option value="5">5</option>
+    `;
+
+    snackItemContainer.appendChild(newSnack);
+    snackItemContainer.appendChild(newSelect);
+    snackItemContainer.appendChild(newQuantity);
+    snackContainer.appendChild(snackItemContainer);
+  }
+ function updatePrice() {
+  let total = 0;
+  document.querySelectorAll('.snack-item-container').forEach((container) => {
+    const itemSelect = container.querySelector(".items");
+    const quantitySelect = container.querySelector(".quantity");
+
+    if (itemSelect.value && quantitySelect.value) {
+      const pricePerItem = parseInt(itemSelect.value);
+      const quantity = parseInt(quantitySelect.value);
+      total += pricePerItem * quantity;
+    }
+  });
+
+  document.getElementById("totalPrice").value = total ? `₹${total}` : "";
+}
+
+  function register() {
+  const name = document.getElementById("name").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const totalPrice = document.getElementById("totalPrice").value;
+
+  let snacks = [];
+  document.querySelectorAll('.snack-item-container').forEach((container) => {
+    const snack = container.querySelector(".snack").value.trim();
+    const item = container.querySelector(".items").selectedOptions[0].text;
+    const quantity = container.querySelector(".quantity").value;
+    
+    if (item && quantity) {
+      snacks.push({ snack, item, quantity });
+    }
+  });
+
+  if (!name || !contact || !email || !totalPrice || snacks.length === 0) {
+    alert("Please fill in all required fields before adding to cart.");
+    return;
+  }
+
+  const order = { name, contact, email, snacks, totalPrice };
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+  orders.push(order);
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  alert(`Thank you for placing your order!\nTotal Amount: ${totalPrice}`);
+    window.location.href = "index.html";
+  }
+</script>
+</body>
+</html>
